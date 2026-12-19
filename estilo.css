@@ -173,3 +173,16 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
   background: var(--tinta); color: #fff; border-radius: 999px;
   font-size: .875rem; font-weight: 700; letter-spacing: .02em;
 }
+
+.acciones { display: flex; gap: 12px; margin-top: 28px; }
+.acciones .boton { margin-top: 0; display: grid; place-items: center; height: 60px; padding-block: 0; }
+.github {
+  display: grid; place-items: center; width: 60px; height: 60px; flex: none;
+  border-radius: 12px; background: var(--tinta); color: #fff;
+  transition: background-color .15s;
+}
+.github:hover { background: #3d3746; }
+.github:active { transform: translateY(1px); }
+@media (max-width: 800px) {
+  .acciones .boton { flex: 1; }
+}
