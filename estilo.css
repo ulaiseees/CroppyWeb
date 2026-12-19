@@ -167,3 +167,9 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
   nav { gap: 0 16px; font-size: .9375rem; }
   .aviso, .windows { padding: 20px; }
 }
+
+.beta {
+  display: inline-block; margin: 0 0 16px; padding: 5px 14px;
+  background: var(--tinta); color: #fff; border-radius: 999px;
+  font-size: .875rem; font-weight: 700; letter-spacing: .02em;
+}
