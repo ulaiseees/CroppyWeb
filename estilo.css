@@ -236,3 +236,5 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
   .demo { grid-template-columns: 1fr; }
   .demo-mesa { --alto: min(340px, 84vw); }
 }
+/* En el celular el menú entra en un renglón: la demo ya está justo debajo de la portada. */
+@media (max-width: 560px) { #ir-a-probar { display: none; } }
