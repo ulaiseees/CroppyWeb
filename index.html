@@ -19,7 +19,8 @@
   <meta property="og:image:alt" content="Croppy, el personaje con sombrero de copa, junto al texto: Tus fotos, a la medida del papel.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icono.png">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=demo1">
+  <script src="demo.js?v=1" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -28,6 +29,7 @@
     <header class="ancho barra">
       <a class="marca" href="#contenido">Croppy</a>
       <nav aria-label="Secciones">
+        <a href="#probar" id="ir-a-probar" hidden>Pruébalo</a>
         <a href="#que-hace">Qué hace</a>
         <a href="#como-se-usa">Cómo se usa</a>
         <a href="#preguntas">Preguntas</a>
@@ -63,6 +65,41 @@
   </div>
 
   <main>
+    <section class="franja" id="probar" hidden>
+      <div class="ancho">
+        <div class="intro">
+          <h2>Pruébalo aquí, con estas fotos</h2>
+          <p>Elige una foto y arrastra el marco. Lo que queda oscuro es lo que se corta.</p>
+        </div>
+        <div class="demo">
+          <div id="demo-editor">
+            <div class="demo-mesa">
+              <div class="demo-foto" id="demo-foto">
+                <img alt="">
+                <div class="demo-marco" id="demo-marco" tabindex="0" role="group" aria-label="Marco de corte. Muévelo con las flechas del teclado. Con + y − se acerca o se aleja.">
+                  <i data-x="0" data-y="0"></i><i data-x="1" data-y="0"></i><i data-x="0" data-y="1"></i><i data-x="1" data-y="1"></i>
+                </div>
+              </div>
+            </div>
+            <div class="demo-botones">
+              <button type="button" id="demo-menos" aria-label="Alejar, o dejar la foto entera con borde">−</button>
+              <span id="demo-estado">Recorte</span>
+              <button type="button" id="demo-mas" aria-label="Acercar">+</button>
+              <button type="button" id="demo-girar">Girar marco</button>
+            </div>
+            <div class="demo-fotos" id="demo-fotos" role="group" aria-label="Fotos de muestra"></div>
+          </div>
+          <div>
+            <h3>Así queda en cada papel</h3>
+            <p>Los cuatro están a escala entre sí. Toca uno para usar ese tamaño.</p>
+            <div class="demo-papeles" id="demo-papeles" role="group" aria-label="Tamaño del papel"></div>
+            <p class="demo-dato" id="demo-dato"></p>
+          </div>
+        </div>
+        <p class="detalle">Es una muestra con ilustraciones y no guarda nada. En el programa lo haces con tus fotos, muchas a la vez.</p>
+      </div>
+    </section>
+
     <section class="ancho" id="que-hace">
       <div class="intro">
         <h2>Todas tus fotos juntas, cada una con su marco</h2>

@@ -186,3 +186,53 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 @media (max-width: 800px) {
   .acciones .boton { flex: 1; }
 }
+
+/* Demo: el marco sobre la foto y, al lado, los cuatro papeles a escala */
+[hidden] { display: none !important; }
+.demo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 56px; align-items: start; margin-bottom: 28px; }
+.demo > * { min-width: 0; }
+.demo-mesa { --alto: 440px; display: grid; place-items: center; height: var(--alto); }
+.demo-foto {
+  position: relative; overflow: hidden;
+  width: min(100%, var(--alto) * var(--r)); aspect-ratio: var(--r);
+  background: #fff; box-shadow: 0 10px 28px -12px rgb(33 29 39 / .45);
+}
+.demo-foto > img, .papel img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+.demo-marco { position: absolute; cursor: move; outline: 2px solid #fff; outline-offset: -2px; box-shadow: 0 0 0 200vmax rgb(20 16 26 / .62); }
+.demo-marco:focus-visible { outline: 3px solid var(--amarillo); outline-offset: -3px; border-radius: 0; }
+.demo-marco i { position: absolute; width: 36px; height: 36px; border: 0 solid #fff; touch-action: none; }
+.demo-marco i[data-x="0"] { left: 0; border-left-width: 6px; cursor: nwse-resize; }
+.demo-marco i[data-x="1"] { right: 0; border-right-width: 6px; cursor: nesw-resize; }
+.demo-marco i[data-y="0"] { top: 0; border-top-width: 6px; }
+.demo-marco i[data-y="1"] { bottom: 0; border-bottom-width: 6px; }
+.demo-marco i[data-x="1"][data-y="1"] { cursor: nwse-resize; }
+.demo-marco i[data-x="0"][data-y="1"] { cursor: nesw-resize; }
+
+.demo button { font: inherit; color: inherit; cursor: pointer; }
+.demo-botones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 18px; }
+.demo-botones button { min-width: 46px; height: 46px; padding: 0 16px; border: 1px solid #b9b3c0; border-radius: 12px; background: #fff; font-weight: 600; }
+#demo-menos, #demo-mas { padding: 0; font-size: 1.5rem; line-height: 1; }
+.demo-botones button:hover:enabled { border-color: var(--tinta); }
+.demo-botones button:disabled { opacity: .4; cursor: default; }
+#demo-estado { min-width: 9.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.demo-fotos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 18px; }
+.demo-fotos button { padding: 0; border: 0; border-radius: 8px; background: none; overflow: hidden; }
+.demo-fotos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.demo-fotos button[aria-pressed="true"] { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.demo-papeles { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-start; gap: 18px 4%; margin-top: 24px; }
+.demo-papeles button { padding: 0; border: 0; background: none; font-weight: 600; }
+.papel {
+  --cm: calc(100cqw / 67);
+  position: relative; display: block; overflow: hidden; margin-bottom: 8px;
+  width: calc(var(--w) * var(--cm)); height: calc(var(--h) * var(--cm));
+  background: #fff; box-shadow: 0 6px 16px -6px rgb(33 29 39 / .5);
+}
+.demo-papeles button:hover .papel { outline: 2px solid #b9b3c0; outline-offset: 2px; }
+.demo-papeles button[aria-pressed="true"] { color: #1d5595; }
+.demo-papeles button[aria-pressed="true"] .papel { outline: 3px solid var(--azul); outline-offset: 2px; }
+.demo-dato { margin-top: 24px; font-weight: 600; }
+@media (max-width: 800px) {
+  .demo { grid-template-columns: 1fr; }
+  .demo-mesa { --alto: min(340px, 84vw); }
+}
