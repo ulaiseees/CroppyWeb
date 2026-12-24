@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Croppy, el personaje con sombrero de copa, junto al texto: Tus fotos, a la medida del papel.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icono.png">
-  <link rel="stylesheet" href="estilo.css?v=demo4">
+  <link rel="stylesheet" href="estilo.css?v=demo5">
   <script src="demo.js?v=2" defer></script>
 </head>
 <body>
@@ -189,9 +189,9 @@
       </div>
     </section>
 
-    <section class="manual" id="corte-manual">
-      <div class="ancho manual-dos">
-        <div class="intro">
+    <section class="ancho paneles">
+      <div class="panel manual" id="corte-manual">
+        <div>
           <h2>Corte manual: una foto por vez, en grande</h2>
           <p>Carga todas tus fotos y revísalas una por una. El marco ya viene puesto, con una cuadrícula para guiarte. Lo que queda oscuro es lo que se corta.</p>
           <p><strong>Está en prueba (Beta):</strong> todavía puede tener alguna falla.</p>
@@ -203,7 +203,7 @@
           </picture>
         </figure>
         <details class="mas-detalle">
-          <summary>Ver todo lo que puedes hacer</summary>
+          <summary>Ver todo lo que hace</summary>
           <dl class="lista">
           <div><dt>Escribe la medida que quieras</dt><dd>Pon el ancho y el alto en centímetros, por ejemplo 12,7 × 18. La medida se mantiene para las fotos que siguen.</dd></div>
           <div><dt>Ajusta el marco con el mouse</dt><dd>Estíralo desde las esquinas o los lados y muévelo desde el centro. Con Alt apretado, crece o se achica parejo para todos lados. «Girar corte» cambia el ancho por el alto.</dd></div>
@@ -215,30 +215,19 @@
         </dl>
         </details>
       </div>
-    </section>
-
-    <section class="ancho">
-      <h2 class="angosto">También se ocupa de esto</h2>
-      <dl class="lista cuatro">
-        <div><dt>Te avisa si la calidad es baja</dt><dd>Cada foto muestra si su calidad para ese tamaño de papel es buena, justa o baja.</dd></div>
-        <div><dt>Cuida la calidad</dt><dd>Cortar o girar un JPG no le quita calidad. Con borde, la foto se guarda de nuevo una sola vez, en calidad máxima.</dd></div>
-        <div><dt>Trabaja con muchas a la vez</dt><dd>Arrastra fotos sueltas o carpetas. Si una foto está dañada, sigue con las demás y te dice cuál falló.</dd></div>
-        <div><dt>No sube tus fotos a ningún lado</dt><dd>Todo pasa en tu computadora. Croppy no envía datos a internet.</dd></div>
-      </dl>
-    </section>
-
-    <section class="ancho convertir" id="convertir">
-      <div>
-        <h2>Convierte tus fotos a JPG</h2>
+      <div class="panel" id="convertir">
+        <div>
+          <h2>Convierte tus fotos a JPG</h2>
         <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original.</p>
-        <p>El JPG nuevo queda al lado de la foto, y la original no se borra. Las fotos HEIC se cortan después de pasarlas a JPG.</p>
-      </div>
-      <figure class="captura">
+        </div>
+        <figure class="captura">
         <picture>
           <source media="(max-width: 700px)" srcset="img/convertir-movil.webp" width="960" height="1176">
           <img src="img/convertir.webp" width="1896" height="1350" loading="lazy" alt="Pantalla de Convertir, con las pestañas Cortar fotos, Corte manual y Convertir arriba. Debajo de cada imagen dice si ya es JPG o si se convierte.">
         </picture>
       </figure>
+        <p>El JPG nuevo queda al lado de la foto, y la original no se borra. Las fotos HEIC se cortan después de pasarlas a JPG.</p>
+      </div>
     </section>
 
     <section class="franja" id="como-se-usa">
@@ -252,7 +241,15 @@
             <li><h3>Guarda</h3><p>Con el botón de cada foto, o varias juntas con el botón de arriba a la derecha. Si estás convirtiendo, ese botón dice «Convertir».</p></li>
           </ol>
         </div>
-        <img class="inicio" src="img/inicio.webp" width="1050" height="1128" loading="lazy" alt="Inicio de Croppy: el personaje saluda y pregunta ¿Qué quieres hacer?, con los botones Cortar Fotos, Corte manual y Convertir Fotos.">
+        <div>
+          <h2>También se ocupa de esto</h2>
+          <dl class="lista cuatro">
+        <div><dt>Te avisa si la calidad es baja</dt><dd>Cada foto muestra si su calidad para ese tamaño de papel es buena, justa o baja.</dd></div>
+        <div><dt>Cuida la calidad</dt><dd>Cortar o girar un JPG no le quita calidad. Con borde, la foto se guarda de nuevo una sola vez, en calidad máxima.</dd></div>
+        <div><dt>Trabaja con muchas a la vez</dt><dd>Arrastra fotos sueltas o carpetas. Si una foto está dañada, sigue con las demás y te dice cuál falló.</dd></div>
+        <div><dt>No sube tus fotos a ningún lado</dt><dd>Todo pasa en tu computadora. Croppy no envía datos a internet.</dd></div>
+      </dl>
+        </div>
       </div>
       <div class="ancho">
         <div class="aviso">
@@ -278,9 +275,7 @@
             <li>WebView2, un componente gratuito de Microsoft. Windows 11 ya lo trae.</li>
           </ul>
           <p class="detalle">Lo probamos en Windows 11. Está hecho también para Windows 10, pero todavía no confirmamos esa prueba.</p>
-        </div>
-        <div>
-        <div class="windows">
+          <div class="windows">
           <h3>Si aparece «Windows protegió su PC»</h3>
           <p>Es posible que Windows te muestre ese aviso la primera vez. Aparece porque Croppy no tiene firma digital, un certificado que identifica a quien hizo el programa.</p>
           <p>Si lo descargaste desde esta página y quieres abrirlo:</p>
@@ -289,15 +284,10 @@
             <li>Pulsa <strong>Ejecutar de todas formas</strong>.</li>
           </ol>
         </div>
-          <h3>Código abierto</h3>
-          <p>Croppy es libre y gratuito. Su código está en <a href="https://github.com/ulaiseees/Croppy">GitHub</a>: puedes verlo, avisar fallas o proponer mejoras.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="ancho" id="preguntas">
-      <h2 class="angosto">Preguntas frecuentes</h2>
-      <div class="preguntas">
+        <div id="preguntas">
+          <h2>Preguntas frecuentes</h2>
+          <div class="preguntas">
         <details>
           <summary>¿Qué tipos de foto abre?</summary>
           <p>JPG, PNG, WebP, BMP y TIFF. También abre HEIC, el formato que usan muchos iPhone: esas fotos primero se pasan a JPG en «Convertir Fotos», y después se puede cortar el JPG. No abre los archivos RAW de las cámaras.</p>
@@ -334,6 +324,10 @@
           <summary>¿Cómo lo quito de mi PC?</summary>
           <p>Cierra Croppy y borra el archivo croppy.exe. Como no se instala, no aparece en la lista de programas de Windows. Puede quedar una carpeta interna llamada app.croppy.desktop, que también puedes borrar.</p>
         </details>
+      </div>
+          <h3>Código abierto</h3>
+          <p>Croppy es libre y gratuito. Su código está en <a href="https://github.com/ulaiseees/Croppy">GitHub</a>: puedes verlo, avisar fallas o proponer mejoras.</p>
+        </div>
       </div>
     </section>
   </main>
