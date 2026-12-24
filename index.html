@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Croppy, el personaje con sombrero de copa, junto al texto: Tus fotos, a la medida del papel.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icono.png">
-  <link rel="stylesheet" href="estilo.css?v=demo2">
-  <script src="demo.js?v=1" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=demo3">
+  <script src="demo.js?v=2" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -69,33 +69,92 @@
       <div class="ancho">
         <div class="intro">
           <h2>Pruébalo aquí, con estas fotos</h2>
-          <p>Elige una foto y arrastra el marco. Lo que queda oscuro es lo que se corta.</p>
+          <p class="en-pc">Así es Croppy por dentro. Mueve el marco de cada foto, cambia su tamaño y pulsa «Cortar» para ver cómo sale en el papel.</p>
+          <p class="en-cel">Sigue los tres pasos y mira cómo sale la foto en cada papel.</p>
         </div>
-        <div class="demo">
-          <div id="demo-editor">
+
+        <!-- Computadora: la pantalla «Cortar fotos» con tres fotos -->
+        <div class="programa en-pc" id="programa" role="group" aria-label="Demostración de la pantalla Cortar fotos">
+          <div class="programa-titulo" aria-hidden="true"><img src="img/icono.png" alt="" width="16" height="16">Croppy</div>
+          <div class="programa-menu" aria-hidden="true"><span>Archivo</span><span>Marco</span><span>Borde</span><span>Calidad</span><span>Ayuda</span></div>
+          <div class="programa-arriba">
+            <div class="programa-pestanas">
+              <span class="activa">Cortar fotos</span>
+              <a href="#corte-manual" title="Ver qué hace Corte manual">Corte manual <small>Beta</small></a>
+              <a href="#convertir" title="Ver qué hace Convertir">Convertir</a>
+            </div>
+            <div class="programa-fila">
+              <div class="tamanos grandes" id="todas" role="group" aria-label="Tamaño para todas las fotos"></div>
+              <button type="button" class="principal" id="cortar-todas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><span></span></button>
+            </div>
+          </div>
+          <div class="programa-fotos" id="tarjetas"></div>
+        </div>
+        <template id="tarjeta">
+          <article class="tarjeta">
             <div class="demo-mesa">
-              <div class="demo-foto" id="demo-foto">
-                <img alt="">
-                <div class="demo-marco" id="demo-marco" tabindex="0" role="group" aria-label="Marco de corte. Muévelo con las flechas del teclado. Con + y − se acerca o se aleja.">
-                  <i data-x="0" data-y="0"></i><i data-x="1" data-y="0"></i><i data-x="0" data-y="1"></i><i data-x="1" data-y="1"></i>
-                </div>
+              <div class="demo-foto">
+                <span class="lamina"><img alt="" loading="lazy" draggable="false"></span>
+                <div class="demo-marco" tabindex="0" role="group" aria-label="Marco de corte. Muévelo con las flechas del teclado. Con + y − se acerca o se aleja.">
+                    <i data-x="0" data-y="0"></i><i data-x="1" data-y="0"></i><i data-x="0" data-y="1"></i><i data-x="1" data-y="1"></i>
+                  </div>
+              </div>
+              <div class="corte" hidden>
+                <span class="papel"><span class="lamina"><img alt="" loading="lazy" draggable="false"></span></span>
               </div>
             </div>
-            <div class="demo-botones">
-              <button type="button" id="demo-menos" aria-label="Alejar, o dejar la foto entera con borde">−</button>
-              <span id="demo-estado">Recorte</span>
-              <button type="button" id="demo-mas" aria-label="Acercar">+</button>
-              <button type="button" id="demo-girar">Girar marco</button>
+            <div class="renglon acercar">
+              <button type="button" class="menos" title="Alejar; al llegar al máximo, foto entera con borde" aria-label="Alejar; al llegar al máximo, foto entera con borde">−</button>
+              <span class="estado"></span>
+              <button type="button" class="mas" title="Recortar y acercar" aria-label="Recortar y acercar">+</button>
             </div>
-            <div class="demo-fotos" id="demo-fotos" role="group" aria-label="Fotos de muestra"></div>
+            <div class="renglon"><strong class="nombre"></strong><span class="calidad"></span></div>
+            <div class="tamanos" role="group" aria-label="Tamaño"></div>
+            <div class="renglon mandos">
+              <button type="button" class="izquierda" title="Girar la foto a la izquierda" aria-label="Girar la foto a la izquierda">↺</button>
+              <button type="button" class="derecha" title="Girar la foto a la derecha" aria-label="Girar la foto a la derecha">↻</button>
+              <button type="button" class="girar" title="Cambiar el marco entre vertical y horizontal">Girar marco</button>
+              <button type="button" class="cortar">Cortar</button>
+            </div>
+            <p class="nota"></p>
+          </article>
+        </template>
+
+        <!-- Celular: una foto por vez, en tres pasos -->
+        <div class="guia en-cel" id="guia">
+          <div class="paso">
+            <h3><b>1</b> Elige una foto</h3>
+            <div class="guia-fotos" id="guia-fotos" role="group" aria-label="Fotos de muestra"></div>
           </div>
-          <div>
+          <div class="paso">
+            <h3><b>2</b> Elige el tamaño del papel</h3>
+            <div class="tamanos" id="guia-tamanos" role="group" aria-label="Tamaño del papel"></div>
+          </div>
+          <div class="paso">
+            <h3><b>3</b> Acomoda el marco</h3>
+            <p>Arrástralo con el dedo, o tira de una esquina. Lo oscuro se corta.</p>
+            <div class="demo-mesa">
+              <div class="demo-foto">
+                <span class="lamina"><img alt="" loading="lazy" draggable="false"></span>
+                <div class="demo-marco" tabindex="0" role="group" aria-label="Marco de corte. Muévelo con las flechas del teclado. Con + y − se acerca o se aleja.">
+                    <i data-x="0" data-y="0"></i><i data-x="1" data-y="0"></i><i data-x="0" data-y="1"></i><i data-x="1" data-y="1"></i>
+                  </div>
+              </div>
+            </div>
+            <p class="estado"></p>
+            <div class="guia-mandos">
+              <button type="button" class="menos"><b aria-hidden="true">−</b>Alejar</button>
+              <button type="button" class="mas"><b aria-hidden="true">+</b>Acercar</button>
+              <button type="button" class="girar"><b aria-hidden="true">⟳</b>Girar</button>
+            </div>
+          </div>
+          <div class="paso resultado">
             <h3>Así queda en cada papel</h3>
-            <p>Los cuatro están a escala entre sí. Toca uno para usar ese tamaño.</p>
-            <div class="demo-papeles" id="demo-papeles" role="group" aria-label="Tamaño del papel"></div>
-            <p class="demo-dato" id="demo-dato"></p>
+            <div class="guia-papeles" id="guia-papeles"></div>
+            <p class="nota"></p>
           </div>
         </div>
+
         <p class="detalle">Es una muestra con ilustraciones y no guarda nada. En el programa lo haces con tus fotos, muchas a la vez.</p>
       </div>
     </section>
@@ -171,7 +230,7 @@
       </dl>
     </section>
 
-    <section class="ancho convertir">
+    <section class="ancho convertir" id="convertir">
       <div>
         <h2>Convierte tus fotos a JPG</h2>
         <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original.</p>
