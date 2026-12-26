@@ -44,12 +44,12 @@
         <h1>Tus fotos, a la medida del papel</h1>
         <p class="bajada">Hola, soy Croppy. Te ayudo a cortar muchas fotos a la vez para imprimirlas en 10x15, 13x18, 15x21, 20x30 o la medida que necesites. O una por una y en grande, si quieres elegir cada detalle.</p>
         <div class="acciones">
-          <a class="boton" href="descargas/croppy.exe?v=0.3.6" download="croppy.exe">Descargar para Windows</a>
+          <a class="boton" href="descargas/croppy.exe?v=0.3.8" download="croppy.exe">Descargar para Windows</a>
           <a class="github" href="https://github.com/ulaiseees/Croppy" aria-label="Código de Croppy en GitHub" title="Código de Croppy en GitHub">
             <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
           </a>
         </div>
-        <p class="detalle">Versión 0.3.6 · unos 13 MB, sin instalador. Para Windows 10 y 11 de 64 bits.</p>
+        <p class="detalle">Versión 0.3.8 · unos 13 MB, sin instalador. Para Windows 10 y 11 de 64 bits.</p>
         <p class="detalle solo-celular">Croppy funciona en computadoras, no en celulares. Abre esta página en tu PC para descargarlo.</p>
       </div>
       <div class="personaje">
@@ -163,7 +163,7 @@
     <section class="ancho juntas" id="que-hace">
       <div>
         <h2>Todas tus fotos juntas, cada una con su marco</h2>
-        <p>En «Cortar Fotos», lo que está dentro del marco es lo que se imprime. Muévelo, agrándalo o achícalo, y usa una medida distinta en cada foto si hace falta.</p>
+        <p>En «Cortar Fotos», lo que está dentro del marco es lo que se imprime. Muévelo, agrándalo o achícalo, y usa una medida distinta en cada foto si hace falta. Con doble clic la ves en grande y puedes cortarla a mano ahí mismo.</p>
         <figure class="captura">
           <picture>
             <source media="(max-width: 700px)" srcset="img/cortar-movil.webp" width="960" height="1176">
@@ -211,6 +211,7 @@
           <div><dt>Agrega borde blanco donde falte</dt><dd>Estira el marco más allá de la foto: esa parte sale en blanco, a lo ancho o a lo alto. Con la tecla −, el marco crece hasta dejar la foto entera con borde, y con + vuelve.</dd></div>
           <div><dt>Acércate para ver los detalles</dt><dd>Con la rueda del mouse, o con los botones redondos + y −, ves la foto hasta 8 veces más grande. El corte no cambia.</dd></div>
           <div><dt>Corta con cualquier forma</dt><dd>Con «Medida libre», el marco no tiene que respetar ninguna medida.</dd></div>
+          <div><dt>Vuelve a empezar</dt><dd>«Reiniciar» deja el corte como estaba al principio.</dd></div>
           <div><dt>Pasa de una foto a otra</dt><dd>Usa las flechas de los costados, o las teclas ← y → del teclado.</dd></div>
           <div><dt>Guarda una o varias</dt><dd>«Guardar» guarda la foto que estás viendo. El botón de arriba guarda todas las que ya viste.</dd></div>
         </dl>
@@ -227,7 +228,7 @@
           <img src="img/convertir.webp" width="1896" height="1350" loading="lazy" alt="Pantalla de Convertir, con las pestañas Cortar fotos, Corte manual y Convertir arriba. Debajo de cada imagen dice si ya es JPG o si se convierte.">
         </picture>
       </figure>
-        <p>El JPG nuevo queda al lado de la foto, y la original no se borra. Las fotos HEIC se cortan después de pasarlas a JPG.</p>
+        <p>El JPG nuevo queda en la misma carpeta. Si la foto era HEIC, <strong>la HEIC se borra</strong> y queda solo el JPG; los demás formatos se conservan. Con «Elegir dónde guardar…», van a otra carpeta y no se borra nada.</p>
       </div>
     </section>
 
@@ -256,7 +257,8 @@
         <div class="aviso">
           <h3>Antes de guardar, ten en cuenta</h3>
           <p>En «Cortar Fotos» y en «Corte manual», Guardar <strong>reemplaza tu foto</strong> por la nueva, y la original va a la Papelera. Los pendrives y las carpetas de red no suelen tener Papelera: ahí la original no se puede recuperar.</p>
-          <p>Para no tocar las originales, pulsa «Guardar en otra carpeta…» antes de empezar.</p>
+          <p>«Convertir» hace lo mismo con las fotos HEIC: queda solo el JPG.</p>
+          <p>Para no tocar las originales, elige otra carpeta antes de empezar: «Guardar en otra carpeta…» o, en Convertir, «Elegir dónde guardar…».</p>
         </div>
       </div>
     </section>
@@ -267,8 +269,8 @@
           <h2>Descarga Croppy</h2>
           <p class="beta">Versión Beta en Proceso</p>
           <p>Es un solo archivo. No hay que instalar nada: guárdalo donde quieras y ábrelo con doble clic.</p>
-          <a class="boton" href="descargas/croppy.exe?v=0.3.6" download="croppy.exe">Descargar croppy.exe</a>
-          <p class="detalle">Versión 0.3.6 · unos 13 MB</p>
+          <a class="boton" href="descargas/croppy.exe?v=0.3.8" download="croppy.exe">Descargar croppy.exe</a>
+          <p class="detalle">Versión 0.3.8 · unos 13 MB</p>
           <p class="detalle solo-celular">Abre esta página en tu PC: Croppy no funciona en celulares.</p>
           <h3>Qué necesitas</h3>
           <ul>
@@ -291,7 +293,7 @@
           <div class="preguntas">
         <details>
           <summary>¿Qué tipos de foto abre?</summary>
-          <p>JPG, PNG, WebP, BMP y TIFF. También abre HEIC, el formato que usan muchos iPhone: esas fotos primero se pasan a JPG en «Convertir Fotos», y después se puede cortar el JPG. No abre los archivos RAW de las cámaras.</p>
+          <p>JPG, PNG, WebP, BMP, TIFF, GIF, SVG y HEIC, el formato que usan muchos iPhone. Puedes cortarlas directamente: el resultado se guarda en JPG. No abre los archivos RAW de las cámaras.</p>
         </details>
         <details>
           <summary>¿Qué diferencia hay entre Cortar Fotos y Corte manual?</summary>
@@ -307,7 +309,7 @@
         </details>
         <details>
           <summary>¿Puedo recuperar la foto original?</summary>
-          <p>Si la reemplazaste, búscala en la Papelera de reciclaje. En un pendrive o una carpeta de red normalmente no hay Papelera, así que conviene guardar en otra carpeta. Convertir no borra la original.</p>
+          <p>Si la reemplazaste, búscala en la Papelera de reciclaje. En un pendrive o una carpeta de red normalmente no hay Papelera, así que conviene guardar en otra carpeta. Convertir solo borra las HEIC; los demás formatos quedan como estaban.</p>
         </details>
         <details>
           <summary>¿Cuánto tarda con muchas fotos?</summary>
@@ -320,6 +322,10 @@
         <details>
           <summary>Hago doble clic y no se abre, ¿qué hago?</summary>
           <p>En Windows 10 puede faltar WebView2. Se descarga gratis desde <a href="https://developer.microsoft.com/es-es/microsoft-edge/webview2/" rel="noopener">la página de Microsoft</a>. Después, vuelve a abrir Croppy.</p>
+        </details>
+        <details>
+          <summary>Croppy anda lento o falla, ¿cómo lo cuento?</summary>
+          <p>Sin cerrarlo, abre el menú Ayuda y elige «Diagnóstico para mandar…». Crea un archivo con los datos de tu PC, los tiempos y los errores. No incluye tus fotos ni sus nombres.</p>
         </details>
         <details>
           <summary>¿Cómo lo quito de mi PC?</summary>
