@@ -1,0 +1,8 @@
+0.3.12
+74c818695ff47e1fe927cb96838a96c58cec88b7425040cea4746c2731cf8208
+
+- Actualiza Croppy desde el menú Ayuda, con «Buscar actualizaciones…».
+- Haz zoom con la rueda del mouse al ver una foto en grande.
+- En el corte a mano, el blanco solo se agrega con Alt y queda parejo de los dos lados.
+- Se ven más fotos a la vez en pantallas chicas.
+- Animaciones al cortar y al cambiar de pestaña.
