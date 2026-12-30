@@ -18,7 +18,7 @@
   const q = (s) => box.querySelector(s);
   const view = q(".visor-foto");
   const big = view.firstElementChild;
-  const shots = [...document.querySelectorAll(".captura img, .opciones img")];
+  const shots = [...document.querySelectorAll(".captura img")];
   let now = 0;
 
   const isNear = () => box.classList.contains("cerca");
@@ -40,7 +40,9 @@
     now = (i + shots.length) % shots.length;
     const shot = shots[now];
     zoom(false);
-    big.src = shot.currentSrc || shot.src;
+    // En la página se ve una parte; acá, la pantalla entera.
+    const { grande, grandeMovil } = shot.dataset;
+    big.src = (matchMedia("(max-width: 700px)").matches ? grandeMovil : grande) || shot.currentSrc || shot.src;
     big.alt = shot.alt;
     q(".visor-cuenta").textContent = `${now + 1} de ${shots.length}`;
   }
@@ -50,10 +52,9 @@
     const b = document.createElement("button");
     b.type = "button";
     b.className = "ampliar";
-    b.title = "Ver más grande";
     target.replaceWith(b);
     b.append(target);
-    b.insertAdjacentHTML("beforeend", `<span class="lupa">${icon(LENS)}<span>Ver más grande</span></span>`);
+    b.insertAdjacentHTML("beforeend", `<span class="lupa">${icon(LENS)}<span>${shot.dataset.grande ? "Ver la pantalla completa" : "Ver más grande"}</span></span>`);
     b.onclick = () => { show(i); box.showModal(); view.focus(); };
   });
 

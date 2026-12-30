@@ -19,9 +19,10 @@
   <meta property="og:image:alt" content="Croppy, el personaje con sombrero de copa, junto al texto: Tus fotos, a la medida del papel.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icono.png">
-  <link rel="stylesheet" href="estilo.css?v=0312b">
+  <link rel="stylesheet" href="estilo.css?v=0312d">
+  <script src="descarga.js?v=1" defer></script>
   <script src="demo.js?v=3" defer></script>
-  <script src="visor.js?v=1" defer></script>
+  <script src="visor.js?v=2" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -42,7 +43,7 @@
       <div class="saludo">
         <p class="beta">Versión Beta en Proceso</p>
         <h1>Tus fotos, a la medida del papel</h1>
-        <p class="bajada">Hola, soy Croppy. Te ayudo a cortar muchas fotos a la vez para imprimirlas en 10x15, 13x18, 15x21, 20x30 o la medida que necesites. O una por una y en grande, si quieres elegir cada detalle.</p>
+        <p class="bajada">Hola, soy Croppy. Te ayudo a cortar muchas fotos a la vez para imprimirlas en 10x15, 13x18, 15x21, 20x30 o la medida que necesites.<span class="en-pc"> O una por una y en grande, si quieres elegir cada detalle.</span></p>
         <div class="acciones">
           <a class="boton" href="descargas/croppy.exe?v=0.3.12" download="croppy.exe">Descargar para Windows</a>
           <a class="github" href="https://github.com/ulaiseees/Croppy" aria-label="Código de Croppy en GitHub" title="Código de Croppy en GitHub">
@@ -50,7 +51,7 @@
           </a>
         </div>
         <p class="detalle">Versión 0.3.12 · unos 13 MB, sin instalador. Para Windows 10 y 11 de 64 bits.</p>
-        <p class="detalle solo-celular">Croppy funciona en computadoras, no en celulares. Abre esta página en tu PC para descargarlo.</p>
+        <p class="detalle solo-celular">Croppy funciona en computadoras, no en celulares. Abre el enlace en tu PC para descargarlo.</p>
       </div>
       <div class="personaje">
         <div class="ventana" aria-hidden="true">
@@ -169,15 +170,15 @@
       </div>
       <div>
         <h2>Cortada o entera, tú decides</h2>
-        <p>Las fotos casi nunca tienen la misma forma que el papel. Croppy te da dos salidas, y en ninguna se estira la foto.</p>
+        <p>Las fotos casi nunca tienen la misma forma que el papel. Croppy te da dos salidas, y en ninguna se estira la foto. Aquí, la misma foto en un papel de 13x18:</p>
         <div class="opciones">
           <article>
-            <img src="img/tarjeta-corte.webp?v=0.3.12" width="806" height="740" loading="lazy" alt="Foto de globos con el marco de recorte sobre los dos globos principales. Dice: Recorte, 133 %.">
+            <div class="hoja cortada-asi"><img src="img/demo-globos.webp" width="1200" height="750" loading="lazy" alt="La foto llena el papel de 13x18. Se ven los dos globos grandes; los dos chicos quedaron afuera."></div>
             <div><h3>Cortada</h3>
             <p>La foto llena todo el papel. Eliges qué parte queda y qué parte se va. Con + te acercas.</p></div>
           </article>
           <article>
-            <img src="img/tarjeta-borde.webp?v=0.3.12" width="806" height="740" loading="lazy" alt="Foto de una playa completa, con una banda blanca arriba y otra abajo. Dice: Entera, con borde.">
+            <div class="hoja entera-asi"><img src="img/demo-globos.webp" width="1200" height="750" loading="lazy" alt="La misma foto en el mismo papel, completa: se ven los cuatro globos, con una banda blanca arriba y otra abajo."></div>
             <div><h3>Entera, con borde</h3>
             <p>No se pierde nada de la foto. Pulsa − hasta el final y Croppy agrega un borde blanco, o del color que prefieras.</p></div>
           </article>
@@ -193,10 +194,7 @@
           <p><strong>Está en prueba (Beta):</strong> todavía puede tener alguna falla.</p>
         </div>
         <figure class="captura">
-          <picture>
-            <source media="(max-width: 700px)" srcset="img/manual-movil.webp?v=0.3.12" width="1000" height="976">
-            <img src="img/manual.webp?v=0.3.12" width="1920" height="1230" loading="lazy" alt="Pantalla de Corte manual con una foto de globos en grande. El marco, con cuadrícula, encierra dos globos y el resto de la foto está oscurecido. Arriba se lee el tamaño, 18 por 12,7 cm, y a los costados hay flechas para cambiar de foto.">
-          </picture>
+          <img src="img/parte-manual.webp" width="1200" height="836" loading="lazy" data-grande="img/manual.webp?v=0.3.12" data-grande-movil="img/manual-movil.webp?v=0.3.12" alt="Pantalla de Corte manual con una foto de globos en grande. El marco, con cuadrícula, encierra dos globos y el resto de la foto está oscurecido. Arriba se lee el tamaño, 18 por 12,7 cm.">
         </figure>
         <details class="mas-detalle">
           <summary>Ver todo lo que hace</summary>
@@ -218,10 +216,7 @@
         <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, AVIF, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original.</p>
         </div>
         <figure class="captura">
-        <picture>
-          <source media="(max-width: 700px)" srcset="img/convertir-movil.webp?v=0.3.12" width="1000" height="1146">
-          <img src="img/convertir.webp?v=0.3.12" width="1920" height="1230" loading="lazy" alt="Pantalla de Convertir, con las pestañas Cortar fotos, Corte manual y Convertir arriba. Debajo de cada imagen dice si ya es JPG o si se convierte.">
-        </picture>
+        <img src="img/parte-convertir.webp" width="982" height="684" loading="lazy" data-grande="img/convertir.webp?v=0.3.12" data-grande-movil="img/convertir-movil.webp?v=0.3.12" alt="Pantalla de Convertir. Debajo de la foto Flores.png dice: se convierte. Arriba está el botón Elegir dónde guardar.">
       </figure>
         <p>El JPG nuevo queda en la misma carpeta. Si la foto era HEIC, <strong>la HEIC se borra</strong> y queda solo el JPG; los demás formatos se conservan. Con «Elegir dónde guardar…», van a otra carpeta y no se borra nada.</p>
       </div>
@@ -235,7 +230,8 @@
             <li><h3>Elige qué quieres hacer</h3><p>Al abrir Croppy, pulsa «Cortar Fotos», «Corte manual» o «Convertir Fotos». Después puedes cambiar con las pestañas de arriba.</p></li>
             <li><h3>Arrastra tus fotos</h3><p>Suelta fotos o una carpeta sobre la ventana.</p></li>
             <li><h3>Elige el tamaño y acomoda el marco</h3><p>En «Cortar Fotos», el tamaño de arriba se aplica a todas. Arrastra el marco para moverlo, o tira de una esquina para cambiar cuánto entra.</p></li>
-            <li><h3>Corta y guarda</h3><p>Con el botón de cada foto, o varias juntas con el botón de arriba a la derecha. Según la pestaña, dice «Cortar», «Guardar» o «Convertir».</p></li>
+            <li><h3>Corta y guarda</h3><p>Con el botón de cada foto, o varias juntas con el de arriba a la derecha.</p>
+              <p class="ojo"><strong>La foto nueva reemplaza a la original</strong>, que va a la Papelera. En un pendrive no se puede recuperar. Si quieres conservarla, elige antes «Guardar en otra carpeta…». <a href="#originales">Más sobre tus originales</a></p></li>
           </ol>
         </div>
         <div>
@@ -248,14 +244,6 @@
       </dl>
         </div>
       </div>
-      <div class="ancho">
-        <div class="aviso">
-          <h3>Antes de guardar, ten en cuenta</h3>
-          <p>«Cortar» y, en Corte manual, «Guardar» <strong>reemplazan tu foto</strong> por la nueva, y la original va a la Papelera. Los pendrives y las carpetas de red no suelen tener Papelera: ahí la original no se puede recuperar.</p>
-          <p>«Convertir» hace lo mismo con las fotos HEIC: queda solo el JPG.</p>
-          <p>Para no tocar las originales, elige otra carpeta antes de empezar: «Guardar en otra carpeta…» o, en Convertir, «Elegir dónde guardar…».</p>
-        </div>
-      </div>
     </section>
 
     <section class="descarga" id="descargar">
@@ -266,7 +254,7 @@
           <p>Es un solo archivo. No hay que instalar nada: guárdalo donde quieras y ábrelo con doble clic.</p>
           <a class="boton" href="descargas/croppy.exe?v=0.3.12" download="croppy.exe">Descargar croppy.exe</a>
           <p class="detalle">Versión 0.3.12 · unos 13 MB</p>
-          <p class="detalle solo-celular">Abre esta página en tu PC: Croppy no funciona en celulares.</p>
+          <p class="detalle solo-celular">Croppy no funciona en celulares. Abre el enlace en tu PC para descargarlo.</p>
           <h3>Qué necesitas</h3>
           <ul>
             <li>Una computadora con Windows 10 u 11 de 64 bits.</li>
@@ -302,9 +290,12 @@
           <summary>¿Las fotos pierden calidad?</summary>
           <p>Cortar o girar un JPG no le quita calidad. Si pones borde, o si la foto viene en otro formato, se guarda en JPG una vez. Viene en calidad máxima, y puedes bajarla en el menú Calidad.</p>
         </details>
-        <details>
-          <summary>¿Puedo recuperar la foto original?</summary>
-          <p>Si la reemplazaste, búscala en la Papelera de reciclaje. En un pendrive o una carpeta de red normalmente no hay Papelera, así que conviene guardar en otra carpeta. Convertir solo borra las HEIC; los demás formatos quedan como estaban.</p>
+        <details id="originales">
+          <summary>¿Qué pasa con mis fotos originales?</summary>
+          <p>«Cortar» y, en Corte manual, «Guardar» reemplazan tu foto por la nueva. La original va a la Papelera de reciclaje, y ahí la puedes recuperar.</p>
+          <p>Los pendrives y las carpetas de red no suelen tener Papelera: ahí la original no se puede recuperar.</p>
+          <p>«Convertir» solo borra las HEIC; los demás formatos quedan como estaban.</p>
+          <p>Para no tocar las originales, elige otra carpeta antes de empezar: «Guardar en otra carpeta…» o, en Convertir, «Elegir dónde guardar…».</p>
         </details>
         <details>
           <summary>¿Cuánto tarda con muchas fotos?</summary>
@@ -342,5 +333,18 @@
     <div class="chaleco" aria-hidden="true"></div>
     <p class="ancho">Croppy, para cortar y convertir fotos en Windows. Código abierto en <a href="https://github.com/ulaiseees/Croppy">GitHub</a>.</p>
   </footer>
+
+  <dialog class="al-descargar" id="al-descargar" aria-labelledby="al-descargar-titulo">
+    <h2 id="al-descargar-titulo">Croppy se está descargando</h2>
+    <p>Cuando lo abras, Windows puede mostrar el aviso «Windows protegió su PC». Aparece porque Croppy no tiene firma digital. Si quieres abrirlo:</p>
+    <ol class="pasos">
+      <li>Pulsa <strong>Más información</strong>.</li>
+      <li>Pulsa <strong>Ejecutar de todas formas</strong>.</li>
+    </ol>
+    <div class="al-descargar-pie">
+      <button type="button" autofocus>Entendido</button>
+      <a href="descargas/croppy.exe?v=0.3.12" download="croppy.exe">No empezó, descargar otra vez</a>
+    </div>
+  </dialog>
 </body>
 </html>

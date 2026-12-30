@@ -36,6 +36,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .saltar:focus { left: 12px; top: 12px; }
 .detalle { color: var(--gris); font-size: .9375rem; }
 .solo-celular { display: none; }
+.movil .solo-celular { display: block; font-weight: 600; }
 
 /* Portada */
 .portada { background: var(--amarillo); }
@@ -101,7 +102,11 @@ figcaption { margin-top: 14px; color: var(--gris); font-size: .9375rem; }
 .juntas h2 { font-size: clamp(1.625rem, 2.5vw, 2rem); }
 .juntas .captura, .opciones { margin-top: 24px; }
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.opciones img { width: 100%; border: 1px solid var(--linea); border-radius: 12px; margin-bottom: 14px; }
+/* La misma foto en dos papeles iguales, de 18 x 12,7 cm. */
+.hoja { position: relative; overflow: hidden; aspect-ratio: 180 / 127; margin-bottom: 18px; background: #fff; box-shadow: 0 0 0 1px #c9c4cf, 0 8px 18px -8px rgb(33 29 39 / .5); }
+.hoja img { position: absolute; max-width: none; height: auto; }
+.entera-asi img { width: 100%; top: 50%; translate: 0 -50%; }
+.cortada-asi img { width: 150%; left: -20.5%; top: -10%; }
 .opciones p { margin-top: 6px; font-size: 1rem; line-height: 1.5; }
 
 .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 0; }
@@ -135,8 +140,8 @@ dd { margin: 6px 0 0; max-width: 52ch; }
 .pasos li:nth-child(3) { --color: var(--azul); }
 .pasos li:nth-child(4) { --color: var(--violeta); }
 .pasos p { margin-top: 4px; }
-.aviso { margin-top: 32px; padding: 24px 28px; border-radius: 12px; background: #fff; border: 2px solid var(--naranja); }
-.aviso p { max-width: 80ch; }
+.ojo { padding: 12px 16px; border-radius: 10px; background: #fff; border: 2px solid var(--naranja); font-size: 1rem; line-height: 1.5; }
+.pasos .ojo { margin-top: 12px; }
 
 .descarga { background: var(--amarillo); }
 .descarga .detalle { color: #4a3d12; }
@@ -158,15 +163,14 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 
 @media (max-width: 800px) {
   .presentacion, .usar, .columnas, .lista, .juntas { grid-template-columns: 1fr; }
-  .presentacion { padding-block: 8px 40px; }
-  .personaje { width: min(76vw, 360px); order: -1; }
+  .presentacion { gap: 16px; padding-block: 4px 40px; }
+  .personaje { width: min(52vw, 300px); order: -1; }
   .bajada { font-size: 1.125rem; }
   .boton { display: block; text-align: center; }
-  .solo-celular { display: block; font-weight: 600; }
 }
 @media (max-width: 560px) {
   nav { gap: 0 16px; font-size: .9375rem; }
-  .aviso, .windows { padding: 20px; }
+  .windows { padding: 20px; }
 }
 
 .beta {
@@ -338,21 +342,27 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
   .preguntas summary::after { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid currentColor; border-radius: 9px; font-size: 1.25rem; line-height: 1; }
 }
 @media (max-width: 560px) {
-  #ir-a-probar { display: none; }
-  nav { grid-template-columns: 1fr 1fr; }
+  /* Una sola fila: a la demo y al botón de arriba se llega sin menú. */
+  #ir-a-probar, nav a[href="#descargar"] { display: none; }
+  nav { grid-template-columns: repeat(3, 1fr); }
+  nav a { padding: 7px 0; font-size: .875rem; }
+  .barra { padding-block: 12px; }
+  .personaje { width: 42vw; }
+  .acciones { margin-top: 20px; }
+  .bajada { margin-top: 14px; }
+  .portada .beta { margin-bottom: 12px; }
 }
 /* Celular: la imagen a un lado y el texto al otro, para que no ocupe dos pantallas. */
 @media (max-width: 560px) {
   .opciones { grid-template-columns: 1fr; gap: 14px; }
   .opciones article { display: grid; grid-template-columns: 42% 1fr; gap: 14px; align-items: center; padding: 12px; border: 2px solid var(--linea); border-radius: 14px; }
-  .opciones img { margin: 0; border-radius: 8px; }
+  .hoja { margin: 0; }
   .opciones h3 { font-size: 1.125rem; }
 }
 
 /* Página más corta */
 .cuatro dt { font-size: 1.125rem; }
 .cuatro dd { font-size: 1rem; line-height: 1.5; }
-.aviso p { max-width: none; }
 h2 + .beta { margin-top: 14px; }
 @media (max-width: 800px) {
   .juntas > * { display: block; grid-row: auto; }
@@ -370,7 +380,7 @@ h2 + .beta { margin-top: 14px; }
 .panel.manual { border-color: #235a99; }
 .panel h2, .usar h2, .columnas h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
 .panel .captura { margin-top: 22px; }
-.panel .captura img, .manual .captura img { aspect-ratio: 1920 / 1230; object-fit: cover; object-position: top; }
+.panel .captura img, .manual .captura img { aspect-ratio: 1200 / 836; object-fit: cover; object-position: left top; }
 .panel .mas-detalle { align-self: start; grid-column: 1; margin-top: 20px; }
 .panel > p { margin-top: 20px; }
 /* Con la lista abierta, el recuadro de al lado no se estira. */
@@ -407,12 +417,10 @@ h2 + .beta { margin-top: 14px; }
 /* Visor: las capturas se abren en grande */
 .ampliar { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
 .ampliar img { margin: 0; }
-.opciones .ampliar { margin-bottom: 14px; }
-.lupa { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--tinta); color: #fff; font-size: .875rem; font-weight: 600; line-height: 1.2; }
+/* Debajo de la captura, para no tapar nada. */
+.lupa { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 14px; border-radius: 10px; background: var(--tinta); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.2; }
 .lupa svg, .visor svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ampliar:hover .lupa { background: var(--azul); }
-.opciones .lupa { padding: 8px; }
-.opciones .lupa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 html:has(.visor[open]) { overflow: hidden; }
 .visor { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #17141c; color: #fff; }
@@ -437,6 +445,15 @@ html:has(.visor[open]) { overflow: hidden; }
   .visor-foto { grid-area: 2 / 1 / 3 / 3; margin: 0; }
   .visor .visor-lado { grid-row: 3; justify-self: stretch; width: auto; height: 52px; margin: 12px 6px 16px 16px; }
   .visor .despues { grid-column: 2; margin: 12px 16px 16px 6px; }
-  .opciones .ampliar { margin-bottom: 0; }
-  .lupa { padding: 8px; }
 }
+
+/* Al descargar: qué hacer si Windows avisa */
+.al-descargar { width: min(520px, 100vw - 32px); padding: 28px; border: 0; border-radius: 16px; background: #fff; color: var(--tinta); box-shadow: 0 24px 60px -12px rgb(33 29 39 / .6); }
+.al-descargar::backdrop { background: rgb(33 29 39 / .6); }
+.al-descargar h2 { font-size: 1.625rem; }
+.al-descargar .pasos { margin-top: 20px; }
+.al-descargar .pasos li { padding: 0 0 0 54px; min-height: 40px; font-size: 1.125rem; }
+.al-descargar .pasos li + li { margin-top: 14px; }
+.al-descargar-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+.al-descargar button { padding: 12px 24px; border: 0; border-radius: 12px; background: var(--tinta); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.al-descargar button:hover { background: #3d3746; }
