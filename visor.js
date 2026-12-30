@@ -18,7 +18,8 @@
   const q = (s) => box.querySelector(s);
   const view = q(".visor-foto");
   const big = view.firstElementChild;
-  const shots = [...document.querySelectorAll(".captura img")];
+  const all = [...document.querySelectorAll(".captura img")];
+  let shots = all;
   let now = 0;
 
   const isNear = () => box.classList.contains("cerca");
@@ -47,7 +48,7 @@
     q(".visor-cuenta").textContent = `${now + 1} de ${shots.length}`;
   }
 
-  shots.forEach((shot, i) => {
+  for (const shot of all) {
     const target = shot.closest("picture") ?? shot;
     const b = document.createElement("button");
     b.type = "button";
@@ -55,8 +56,14 @@
     target.replaceWith(b);
     b.append(target);
     b.insertAdjacentHTML("beforeend", `<span class="lupa">${icon(LENS)}<span>${shot.dataset.grande ? "Ver la pantalla completa" : "Ver más grande"}</span></span>`);
-    b.onclick = () => { show(i); box.showModal(); view.focus(); };
-  });
+    b.onclick = () => {
+      // La de Cortar fotos solo está en el celular: en la computadora se ve la demo.
+      shots = all.filter((s) => s.offsetWidth);
+      show(shots.indexOf(shot));
+      box.showModal();
+      view.focus();
+    };
+  }
 
   q(".visor-cerrar").onclick = () => box.close();
   q(".visor-zoom").onclick = () => zoom(!isNear());

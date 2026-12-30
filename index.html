@@ -19,10 +19,11 @@
   <meta property="og:image:alt" content="Croppy, el personaje con sombrero de copa, junto al texto: Tus fotos, a la medida del papel.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icono.png">
-  <link rel="stylesheet" href="estilo.css?v=0312d">
+  <link rel="preload" href="letra/rubik-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css?v=0312f">
   <script src="descarga.js?v=1" defer></script>
   <script src="demo.js?v=3" defer></script>
-  <script src="visor.js?v=2" defer></script>
+  <script src="visor.js?v=3" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -151,26 +152,27 @@
             <p class="nota"></p>
           </div>
         </div>
-
-        <p class="detalle">Es una muestra con ilustraciones y no guarda nada. En el programa lo haces con tus fotos, muchas a la vez.</p>
-      </div>
-    </section>
-
-    <section class="ancho juntas" id="que-hace">
-      <div>
-        <h2>Todas tus fotos juntas, cada una con su marco</h2>
-        <p>En «Cortar Fotos», lo que está dentro del marco es lo que se imprime. Muévelo, agrándalo o achícalo, y usa una medida distinta en cada foto si hace falta. Con doble clic la ves en grande, te acercas con la rueda del mouse y puedes cortarla a mano ahí mismo.</p>
-        <figure class="captura">
-          <picture>
+        <div class="sobre-demo">
+          <div>
+            <h3>Todas tus fotos juntas, cada una con su marco</h3>
+            <p>Lo que está dentro del marco es lo que se imprime. En el programa lo haces con tus fotos, muchas a la vez. Con doble clic ves una en grande, te acercas con la rueda del mouse y puedes cortarla a mano ahí mismo.</p>
+          </div>
+          <figure class="captura en-cel">
+            <picture>
             <source media="(max-width: 700px)" srcset="img/cortar-movil.webp?v=0.3.12" width="1000" height="1146">
             <img src="img/cortar.webp?v=0.3.12" width="1920" height="1290" loading="lazy" alt="Pantalla de Cortar fotos con seis imágenes. Arriba, en una sola fila, están los menús, las pestañas y el tamaño para todas. Cada foto tiene su marco de recorte, los botones de tamaño 10x15, 13x18, 15x21 y 20x30, y el aviso de calidad.">
           </picture>
-          <figcaption>Captura real, con ilustraciones de muestra. Los botones redondean la medida: el corte exacto es de 10,2x15, 12,7x18, 15,2x21 y 20,3x30 cm.</figcaption>
-        </figure>
+          </figure>
+          <p class="detalle">Es una muestra con ilustraciones y no guarda nada. Los botones redondean la medida: el corte exacto es de 10,2x15, 12,7x18, 15,2x21 y 20,3x30 cm.</p>
+        </div>
       </div>
+    </section>
+
+    <section class="ancho decides" id="que-hace">
       <div>
         <h2>Cortada o entera, tú decides</h2>
         <p>Las fotos casi nunca tienen la misma forma que el papel. Croppy te da dos salidas, y en ninguna se estira la foto. Aquí, la misma foto en un papel de 13x18:</p>
+      </div>
         <div class="opciones">
           <article>
             <div class="hoja cortada-asi"><img src="img/demo-globos.webp" width="1200" height="750" loading="lazy" alt="La foto llena el papel de 13x18. Se ven los dos globos grandes; los dos chicos quedaron afuera."></div>
@@ -183,15 +185,13 @@
             <p>No se pierde nada de la foto. Pulsa − hasta el final y Croppy agrega un borde blanco, o del color que prefieras.</p></div>
           </article>
         </div>
-      </div>
     </section>
 
     <section class="ancho paneles">
       <div class="panel manual" id="corte-manual">
         <div>
-          <h2>Corte manual: una foto por vez, en grande</h2>
-          <p>Carga todas tus fotos y revísalas una por una. El marco ya viene puesto, con una cuadrícula para guiarte. Lo que queda oscuro es lo que se corta.</p>
-          <p><strong>Está en prueba (Beta):</strong> todavía puede tener alguna falla.</p>
+          <h2>Corte manual, en grande</h2>
+          <p>Revisa tus fotos una por una. El marco ya viene puesto, con una cuadrícula para guiarte; lo oscuro se corta. <strong>Está en prueba (Beta):</strong> puede tener alguna falla.</p>
         </div>
         <figure class="captura">
           <img src="img/parte-manual.webp" width="1200" height="836" loading="lazy" data-grande="img/manual.webp?v=0.3.12" data-grande-movil="img/manual-movil.webp?v=0.3.12" alt="Pantalla de Corte manual con una foto de globos en grande. El marco, con cuadrícula, encierra dos globos y el resto de la foto está oscurecido. Arriba se lee el tamaño, 18 por 12,7 cm.">
@@ -213,12 +213,12 @@
       <div class="panel" id="convertir">
         <div>
           <h2>Convierte tus fotos a JPG</h2>
-        <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, AVIF, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original.</p>
+        <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, AVIF, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original. El JPG nuevo queda en la misma carpeta.</p>
         </div>
         <figure class="captura">
         <img src="img/parte-convertir.webp" width="982" height="684" loading="lazy" data-grande="img/convertir.webp?v=0.3.12" data-grande-movil="img/convertir-movil.webp?v=0.3.12" alt="Pantalla de Convertir. Debajo de la foto Flores.png dice: se convierte. Arriba está el botón Elegir dónde guardar.">
       </figure>
-        <p>El JPG nuevo queda en la misma carpeta. Si la foto era HEIC, <strong>la HEIC se borra</strong> y queda solo el JPG; los demás formatos se conservan. Con «Elegir dónde guardar…», van a otra carpeta y no se borra nada.</p>
+        <p>Si la foto era HEIC, <strong>la HEIC se borra</strong> y queda solo el JPG; los demás formatos se conservan. Con «Elegir dónde guardar…», van a otra carpeta y no se borra nada.</p>
       </div>
     </section>
 
@@ -227,9 +227,9 @@
         <div>
           <h2>Cómo se usa</h2>
           <ol class="pasos">
-            <li><h3>Elige qué quieres hacer</h3><p>Al abrir Croppy, pulsa «Cortar Fotos», «Corte manual» o «Convertir Fotos». Después puedes cambiar con las pestañas de arriba.</p></li>
+            <li><h3>Elige qué quieres hacer</h3><p>Al abrir Croppy, pulsa «Cortar fotos», «Corte manual» o «Convertir fotos». Después puedes cambiar con las pestañas de arriba.</p></li>
             <li><h3>Arrastra tus fotos</h3><p>Suelta fotos o una carpeta sobre la ventana.</p></li>
-            <li><h3>Elige el tamaño y acomoda el marco</h3><p>En «Cortar Fotos», el tamaño de arriba se aplica a todas. Arrastra el marco para moverlo, o tira de una esquina para cambiar cuánto entra.</p></li>
+            <li><h3>Elige el tamaño y acomoda el marco</h3><p>En «Cortar fotos», el tamaño de arriba se aplica a todas. Arrastra el marco para moverlo, o tira de una esquina para cambiar cuánto entra.</p></li>
             <li><h3>Corta y guarda</h3><p>Con el botón de cada foto, o varias juntas con el de arriba a la derecha.</p>
               <p class="ojo"><strong>La foto nueva reemplaza a la original</strong>, que va a la Papelera. En un pendrive no se puede recuperar. Si quieres conservarla, elige antes «Guardar en otra carpeta…». <a href="#originales">Más sobre tus originales</a></p></li>
           </ol>
@@ -249,9 +249,17 @@
     <section class="descarga" id="descargar">
       <div class="ancho columnas">
         <div>
-          <h2>Descarga Croppy</h2>
-          <p class="beta">Versión Beta en Proceso</p>
-          <p>Es un solo archivo. No hay que instalar nada: guárdalo donde quieras y ábrelo con doble clic.</p>
+          <div class="con-croppy">
+            <div>
+              <h2>Descarga Croppy</h2>
+              <p class="beta">Versión Beta en Proceso</p>
+              <p>Es un solo archivo. No hay que instalar nada: guárdalo donde quieras y ábrelo con doble clic.</p>
+            </div>
+            <div class="personaje" aria-hidden="true">
+              <div class="ventana"><img src="img/foto-lago.webp" alt="" width="400" height="400" loading="lazy"></div>
+              <img class="croppy" src="img/croppy-420.webp" width="420" height="463" loading="lazy" alt="">
+            </div>
+          </div>
           <a class="boton" href="descargas/croppy.exe?v=0.3.12" download="croppy.exe">Descargar croppy.exe</a>
           <p class="detalle">Versión 0.3.12 · unos 13 MB</p>
           <p class="detalle solo-celular">Croppy no funciona en celulares. Abre el enlace en tu PC para descargarlo.</p>
@@ -279,12 +287,12 @@
           <p>JPG, PNG, WebP, AVIF, BMP, TIFF, GIF, SVG y HEIC, el formato que usan muchos iPhone. Puedes cortarlas directamente: el resultado se guarda en JPG. No abre los archivos RAW de las cámaras.</p>
         </details>
         <details>
-          <summary>¿Qué diferencia hay entre Cortar Fotos y Corte manual?</summary>
-          <p>«Cortar Fotos» muestra todas juntas y sirve para preparar muchas rápido, o dejarlas enteras con borde. «Corte manual» muestra una por una, en grande, para elegir el corte con más cuidado.</p>
+          <summary>¿Qué diferencia hay entre Cortar fotos y Corte manual?</summary>
+          <p>«Cortar fotos» muestra todas juntas y sirve para preparar muchas rápido, o dejarlas enteras con borde. «Corte manual» muestra una por una, en grande, para elegir el corte con más cuidado.</p>
         </details>
         <details>
           <summary>¿Puedo usar otra medida?</summary>
-          <p>Sí. En «Corte manual», escribe el ancho y el alto arriba. En «Cortar Fotos», abre el menú Marco, elige «Otro tamaño…» y escribe los dos lados en centímetros.</p>
+          <p>Sí. En «Corte manual», escribe el ancho y el alto arriba. En «Cortar fotos», abre el menú Marco, elige «Otro tamaño…» y escribe los dos lados en centímetros.</p>
         </details>
         <details>
           <summary>¿Las fotos pierden calidad?</summary>

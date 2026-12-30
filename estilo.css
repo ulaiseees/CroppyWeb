@@ -1,4 +1,7 @@
 /* Colores tomados del personaje: chaleco, cinta del sombrero y guantes. */
+/* Rubik, con licencia libre (letra/OFL.txt): barras gruesas de puntas redondeadas, como el marco de Croppy. */
+@font-face { font-family: Rubik; src: url(letra/rubik-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
 :root {
   --rojo: #c81f27;
   --naranja: #f0842c;
@@ -23,8 +26,8 @@ body {
 }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
-h1, h2, .marca { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-weight: 800; letter-spacing: -.025em; }
-h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.02; }
+h1, h2, .marca, .pasos li::before, .paso h3 b { font-family: Rubik, "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-weight: 800; letter-spacing: -.015em; }
+h1 { font-size: clamp(2.375rem, 5.4vw, 4.25rem); line-height: 1.04; }
 h2 { font-size: clamp(1.75rem, 3.6vw, 2.625rem); }
 h3 { font-size: 1.25rem; font-weight: 700; }
 p { margin: 12px 0 0; max-width: 62ch; text-wrap: pretty; }
@@ -96,17 +99,16 @@ figure { margin: 0; }
 .captura img { width: 100%; border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 18px 44px -18px rgb(33 29 39 / .35); }
 figcaption { margin-top: 14px; color: var(--gris); font-size: .9375rem; }
 
-.juntas { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 48px; }
-/* Títulos, textos e imágenes quedan a la misma altura en las dos columnas. */
-.juntas > * { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
-.juntas h2 { font-size: clamp(1.625rem, 2.5vw, 2rem); }
-.juntas .captura, .opciones { margin-top: 24px; }
-.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.decides { display: grid; grid-template-columns: 1fr 1.9fr; align-items: center; gap: 28px 64px; }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+/* Debajo de la demo */
+.sobre-demo { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0 64px; }
+.sobre-demo .detalle { margin-top: 4px; }
 /* La misma foto en dos papeles iguales, de 18 x 12,7 cm. */
 .hoja { position: relative; overflow: hidden; aspect-ratio: 180 / 127; margin-bottom: 18px; background: #fff; box-shadow: 0 0 0 1px #c9c4cf, 0 8px 18px -8px rgb(33 29 39 / .5); }
 .hoja img { position: absolute; max-width: none; height: auto; }
 .entera-asi img { width: 100%; top: 50%; translate: 0 -50%; }
-.cortada-asi img { width: 150%; left: -20.5%; top: -10%; }
+.cortada-asi img { width: 150%; left: -24.5%; top: -10%; }
 .opciones p { margin-top: 6px; font-size: 1rem; line-height: 1.5; }
 
 .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 0; }
@@ -132,13 +134,9 @@ dd { margin: 6px 0 0; max-width: 52ch; }
   display: grid; place-items: center;
   width: 40px; height: 40px;
   border-radius: 10px;
-  background: var(--color); color: #fff;
+  background: var(--tinta); color: #fff;
   font-size: 1.25rem; font-weight: 800;
 }
-.pasos li:nth-child(1) { --color: var(--rojo); }
-.pasos li:nth-child(2) { --color: #2f7d38; }
-.pasos li:nth-child(3) { --color: var(--azul); }
-.pasos li:nth-child(4) { --color: var(--violeta); }
 .pasos p { margin-top: 4px; }
 .ojo { padding: 12px 16px; border-radius: 10px; background: #fff; border: 2px solid var(--naranja); font-size: 1rem; line-height: 1.5; }
 .pasos .ojo { margin-top: 12px; }
@@ -162,7 +160,7 @@ details p { margin: 0 0 22px; }
 footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gris); }
 
 @media (max-width: 800px) {
-  .presentacion, .usar, .columnas, .lista, .juntas { grid-template-columns: 1fr; }
+  .presentacion, .usar, .columnas, .lista, .decides, .sobre-demo { grid-template-columns: 1fr; }
   .presentacion { gap: 16px; padding-block: 4px 40px; }
   .personaje { width: min(52vw, 300px); order: -1; }
   .bajada { font-size: 1.125rem; }
@@ -298,9 +296,7 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
   .guia.en-cel { display: grid !important; gap: 14px; margin: 0 0 20px; }
   .paso { min-width: 0; padding: 16px; background: #fff; border: 2px solid var(--linea); border-radius: 16px; }
   .paso h3 { display: flex; align-items: center; gap: 10px; }
-  .paso h3 b { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--rojo); color: #fff; font-size: 1.0625rem; }
-  .paso:nth-child(2) h3 b { background: #2f7d38; }
-  .paso:nth-child(3) h3 b { background: var(--azul); }
+  .paso h3 b { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--tinta); color: #fff; font-size: 1.0625rem; }
   .paso > p { max-width: none; margin-top: 8px; font-size: 1rem; line-height: 1.45; }
   .guia button { border: 2px solid #aaa3b3; border-radius: 12px; background: #fff; font-weight: 700; touch-action: manipulation; }
   .guia button:active:enabled { background: var(--franja); }
@@ -337,7 +333,7 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 
   /* El resto de la página */
   nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; width: 100%; }
-  nav a { padding: 9px 8px; border: 2px solid var(--tinta); border-radius: 12px; text-align: center; line-height: 1.3; }
+  nav a { padding: 9px 8px; border-radius: 12px; background: rgb(255 255 255 / .45); text-align: center; line-height: 1.3; }
   nav a:active { background: var(--tinta); color: #fff; }
   .preguntas summary::after { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid currentColor; border-radius: 9px; font-size: 1.25rem; line-height: 1; }
 }
@@ -345,7 +341,7 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
   /* Una sola fila: a la demo y al botón de arriba se llega sin menú. */
   #ir-a-probar, nav a[href="#descargar"] { display: none; }
   nav { grid-template-columns: repeat(3, 1fr); }
-  nav a { padding: 7px 0; font-size: .875rem; }
+  nav a { padding: 10px 0; font-size: .875rem; }
   .barra { padding-block: 12px; }
   .personaje { width: 42vw; }
   .acciones { margin-top: 20px; }
@@ -354,8 +350,8 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 }
 /* Celular: la imagen a un lado y el texto al otro, para que no ocupe dos pantallas. */
 @media (max-width: 560px) {
-  .opciones { grid-template-columns: 1fr; gap: 14px; }
-  .opciones article { display: grid; grid-template-columns: 42% 1fr; gap: 14px; align-items: center; padding: 12px; border: 2px solid var(--linea); border-radius: 14px; }
+  .opciones { grid-template-columns: 1fr; gap: 22px; }
+  .opciones article { display: grid; grid-template-columns: 42% 1fr; gap: 16px; align-items: center; }
   .hoja { margin: 0; }
   .opciones h3 { font-size: 1.125rem; }
 }
@@ -365,19 +361,17 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 .cuatro dd { font-size: 1rem; line-height: 1.5; }
 h2 + .beta { margin-top: 14px; }
 @media (max-width: 800px) {
-  .juntas > * { display: block; grid-row: auto; }
-  .juntas > * + * { margin-top: 36px; }
-  .juntas .captura img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+  .sobre-demo { gap: 20px; }
+  .sobre-demo .captura img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 }
 @media (max-width: 560px) {
-  .cuatro dd { margin-top: 2px; }
   .pasos li { padding: 0 0 18px 54px; }
 }
 
 /* Secciones de a dos */
 .paneles { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding-top: 0; }
-.panel { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 32px; border: 2px solid var(--linea); border-radius: 20px; }
-.panel.manual { border-color: #235a99; }
+.panel { min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 32px; border-radius: 16px; background: var(--franja); }
+.panel.manual { background: #235a99; }
 .panel h2, .usar h2, .columnas h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
 .panel .captura { margin-top: 22px; }
 .panel .captura img, .manual .captura img { aspect-ratio: 1200 / 836; object-fit: cover; object-position: left top; }
@@ -389,8 +383,9 @@ h2 + .beta { margin-top: 14px; }
 .panel .lista div { padding-block: 16px; }
 .panel dt { font-size: 1.125rem; }
 .usar { align-items: start; }
-.lista.cuatro { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-.lista.cuatro div { padding: 18px 20px; background: #fff; border: 2px solid var(--linea); border-radius: 14px; }
+.lista.cuatro { grid-template-columns: 1fr; gap: 0; margin-top: 24px; }
+.lista.cuatro div { padding: 16px 0; }
+.lista.cuatro div:first-child { padding-top: 4px; border-top: 0; }
 .columnas .windows { margin-top: 28px; }
 .columnas .preguntas { display: block; max-width: none; margin-top: 24px; padding: 4px 24px; border: 0; border-radius: 14px; background: #fff; }
 .columnas .preguntas details { padding: 0; border: 0; border-radius: 0; }
@@ -406,13 +401,8 @@ h2 + .beta { margin-top: 14px; }
   .panel { display: block; }
   .panel + .panel { margin-top: 16px; }
   .manual .captura img { aspect-ratio: auto; }
-  .lista.cuatro { gap: 10px; }
-  .lista.cuatro div { padding: 14px 12px; }
-  .cuatro dt { font-size: 1rem; }
-  .cuatro dd { font-size: .9375rem; line-height: 1.4; }
   .columnas .preguntas { padding-inline: 16px; }
 }
-@media (max-width: 359px) { .lista.cuatro { grid-template-columns: 1fr; } }
 
 /* Visor: las capturas se abren en grande */
 .ampliar { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
@@ -457,3 +447,10 @@ html:has(.visor[open]) { overflow: hidden; }
 .al-descargar-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
 .al-descargar button { padding: 12px 24px; border: 0; border-radius: 12px; background: var(--tinta); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .al-descargar button:hover { background: #3d3746; }
+
+/* Croppy vuelve al final, con una foto ya puesta */
+.con-croppy { display: grid; grid-template-columns: 1fr 190px; align-items: center; gap: 24px; }
+.con-croppy .personaje { width: 100%; order: 0; }
+@media (max-width: 560px) {
+  .con-croppy { grid-template-columns: 1fr 118px; gap: 14px; }
+}
