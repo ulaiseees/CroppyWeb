@@ -108,7 +108,7 @@ figcaption { margin-top: 14px; color: var(--gris); font-size: .9375rem; }
 .hoja { position: relative; overflow: hidden; aspect-ratio: 180 / 127; margin-bottom: 18px; background: #fff; box-shadow: 0 0 0 1px #c9c4cf, 0 8px 18px -8px rgb(33 29 39 / .5); }
 .hoja img { position: absolute; max-width: none; height: auto; }
 .entera-asi img { width: 100%; top: 50%; translate: 0 -50%; }
-.cortada-asi img { width: 150%; left: -24.5%; top: -10%; }
+.cortada-asi img { width: 160%; left: -26.6%; top: -13%; }
 .opciones p { margin-top: 6px; font-size: 1rem; line-height: 1.5; }
 
 .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 0; }
