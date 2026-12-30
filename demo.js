@@ -232,11 +232,12 @@
         q(".corte").hidden = !p.cut;
         showPaper(q(".papel"), p, p.size).alt = `${p.name}, cortada en ${label(p.size)}`;
         if (p.cut) {
-          q(".estado").textContent = `Papel de ${label(p.size)}`;
+          q(".estado").textContent = "Cortada";
           for (const s of [".menos", ".mas"]) q(s).disabled = true;
         }
         for (const s of [".izquierda", ".derecha", ".girar"]) q(s).disabled = p.cut;
-        q(".cortar").textContent = p.cut ? "Volver" : "Cortar";
+        q(".cortar svg").style.display = p.cut ? "none" : "";
+        q(".cortar span").textContent = p.cut ? "Volver" : "Cortar";
         q(".nota").textContent = p.cut ? `✓ Así sale, en ${exact(p.size)} cm` : outcome(p);
       };
     });

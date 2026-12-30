@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Croppy, el personaje con sombrero de copa, junto al texto: Tus fotos, a la medida del papel.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/icono.png">
-  <link rel="stylesheet" href="estilo.css?v=visor1">
-  <script src="demo.js?v=2" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=0312b">
+  <script src="demo.js?v=3" defer></script>
   <script src="visor.js?v=1" defer></script>
 </head>
 <body>
@@ -77,17 +77,15 @@
         <!-- Computadora: la pantalla «Cortar fotos» con tres fotos -->
         <div class="programa en-pc" id="programa" role="group" aria-label="Demostración de la pantalla Cortar fotos">
           <div class="programa-titulo" aria-hidden="true"><img src="img/icono.png" alt="" width="16" height="16">Croppy</div>
-          <div class="programa-menu" aria-hidden="true"><span>Archivo</span><span>Marco</span><span>Borde</span><span>Calidad</span><span>Ayuda</span></div>
           <div class="programa-arriba">
+            <div class="programa-menu" aria-hidden="true"><span>Archivo</span><span>Marco</span><span>Borde</span><span>Calidad</span><span>Ayuda</span></div>
             <div class="programa-pestanas">
               <span class="activa">Cortar fotos</span>
               <a href="#corte-manual" title="Ver qué hace Corte manual">Corte manual <small>Beta</small></a>
               <a href="#convertir" title="Ver qué hace Convertir">Convertir</a>
             </div>
-            <div class="programa-fila">
-              <div class="tamanos grandes" id="todas" role="group" aria-label="Tamaño para todas las fotos"></div>
-              <button type="button" class="principal" id="cortar-todas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><span></span></button>
-            </div>
+            <div class="tamanos grandes" id="todas" role="group" aria-label="Tamaño para todas las fotos"></div>
+            <button type="button" class="principal" id="cortar-todas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><span></span></button>
           </div>
           <div class="programa-fotos" id="tarjetas"></div>
         </div>
@@ -104,18 +102,15 @@
                 <span class="papel"><span class="lamina"><img alt="" loading="lazy" draggable="false"></span></span>
               </div>
             </div>
-            <div class="renglon acercar">
-              <button type="button" class="menos" title="Alejar; al llegar al máximo, foto entera con borde" aria-label="Alejar; al llegar al máximo, foto entera con borde">−</button>
-              <span class="estado"></span>
-              <button type="button" class="mas" title="Recortar y acercar" aria-label="Recortar y acercar">+</button>
-            </div>
-            <div class="renglon"><strong class="nombre"></strong><span class="calidad"></span></div>
+            <div class="renglon"><strong class="nombre"></strong><span class="estado"></span><span class="calidad"></span></div>
             <div class="tamanos" role="group" aria-label="Tamaño"></div>
             <div class="renglon mandos">
               <button type="button" class="izquierda" title="Girar la foto a la izquierda" aria-label="Girar la foto a la izquierda">↺</button>
               <button type="button" class="derecha" title="Girar la foto a la derecha" aria-label="Girar la foto a la derecha">↻</button>
+              <button type="button" class="menos" title="Alejar; al llegar al máximo, foto entera con borde" aria-label="Alejar; al llegar al máximo, foto entera con borde">−</button>
+              <button type="button" class="mas" title="Recortar y acercar" aria-label="Recortar y acercar">+</button>
               <button type="button" class="girar" title="Cambiar el marco entre vertical y horizontal">Girar marco</button>
-              <button type="button" class="cortar">Cortar</button>
+              <button type="button" class="cortar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg><span></span></button>
             </div>
             <p class="nota"></p>
           </article>
@@ -166,8 +161,8 @@
         <p>En «Cortar Fotos», lo que está dentro del marco es lo que se imprime. Muévelo, agrándalo o achícalo, y usa una medida distinta en cada foto si hace falta. Con doble clic la ves en grande, te acercas con la rueda del mouse y puedes cortarla a mano ahí mismo.</p>
         <figure class="captura">
           <picture>
-            <source media="(max-width: 700px)" srcset="img/cortar-movil.webp" width="960" height="1176">
-            <img src="img/cortar.webp" width="1896" height="1440" loading="lazy" alt="Pantalla de Cortar fotos con seis imágenes. Arriba están las pestañas Cortar fotos, Corte manual y Convertir. Cada una tiene su marco de recorte, los botones de tamaño 10x15, 13x18, 15x21 y 20x30, y el aviso de calidad.">
+            <source media="(max-width: 700px)" srcset="img/cortar-movil.webp?v=0.3.12" width="1000" height="1146">
+            <img src="img/cortar.webp?v=0.3.12" width="1920" height="1290" loading="lazy" alt="Pantalla de Cortar fotos con seis imágenes. Arriba, en una sola fila, están los menús, las pestañas y el tamaño para todas. Cada foto tiene su marco de recorte, los botones de tamaño 10x15, 13x18, 15x21 y 20x30, y el aviso de calidad.">
           </picture>
           <figcaption>Captura real, con ilustraciones de muestra. Los botones redondean la medida: el corte exacto es de 10,2x15, 12,7x18, 15,2x21 y 20,3x30 cm.</figcaption>
         </figure>
@@ -177,12 +172,12 @@
         <p>Las fotos casi nunca tienen la misma forma que el papel. Croppy te da dos salidas, y en ninguna se estira la foto.</p>
         <div class="opciones">
           <article>
-            <img src="img/tarjeta-corte.webp" width="796" height="929" loading="lazy" alt="Foto de globos con el marco de recorte sobre los dos globos principales. Dice: Recorte, 133 %.">
+            <img src="img/tarjeta-corte.webp?v=0.3.12" width="806" height="740" loading="lazy" alt="Foto de globos con el marco de recorte sobre los dos globos principales. Dice: Recorte, 133 %.">
             <div><h3>Cortada</h3>
             <p>La foto llena todo el papel. Eliges qué parte queda y qué parte se va. Con + te acercas.</p></div>
           </article>
           <article>
-            <img src="img/tarjeta-borde.webp" width="796" height="929" loading="lazy" alt="Foto de una playa completa, con una banda blanca arriba y otra abajo. Dice: Entera, con borde.">
+            <img src="img/tarjeta-borde.webp?v=0.3.12" width="806" height="740" loading="lazy" alt="Foto de una playa completa, con una banda blanca arriba y otra abajo. Dice: Entera, con borde.">
             <div><h3>Entera, con borde</h3>
             <p>No se pierde nada de la foto. Pulsa − hasta el final y Croppy agrega un borde blanco, o del color que prefieras.</p></div>
           </article>
@@ -199,8 +194,8 @@
         </div>
         <figure class="captura">
           <picture>
-            <source media="(max-width: 700px)" srcset="img/manual-movil.webp" width="960" height="936">
-            <img src="img/manual.webp" width="1920" height="1290" loading="lazy" alt="Pantalla de Corte manual con una foto de globos en grande. El marco, con cuadrícula, encierra dos globos y el resto de la foto está oscurecido. Arriba se lee el tamaño, 18 por 12,7 cm, y a los costados hay flechas para cambiar de foto.">
+            <source media="(max-width: 700px)" srcset="img/manual-movil.webp?v=0.3.12" width="1000" height="976">
+            <img src="img/manual.webp?v=0.3.12" width="1920" height="1230" loading="lazy" alt="Pantalla de Corte manual con una foto de globos en grande. El marco, con cuadrícula, encierra dos globos y el resto de la foto está oscurecido. Arriba se lee el tamaño, 18 por 12,7 cm, y a los costados hay flechas para cambiar de foto.">
           </picture>
         </figure>
         <details class="mas-detalle">
@@ -220,12 +215,12 @@
       <div class="panel" id="convertir">
         <div>
           <h2>Convierte tus fotos a JPG</h2>
-        <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original.</p>
+        <p>¿Tienes fotos del iPhone en HEIC, o en PNG, WebP, AVIF, BMP o TIFF? Croppy las pasa a JPG enteras, con su tamaño original.</p>
         </div>
         <figure class="captura">
         <picture>
-          <source media="(max-width: 700px)" srcset="img/convertir-movil.webp" width="960" height="1176">
-          <img src="img/convertir.webp" width="1896" height="1350" loading="lazy" alt="Pantalla de Convertir, con las pestañas Cortar fotos, Corte manual y Convertir arriba. Debajo de cada imagen dice si ya es JPG o si se convierte.">
+          <source media="(max-width: 700px)" srcset="img/convertir-movil.webp?v=0.3.12" width="1000" height="1146">
+          <img src="img/convertir.webp?v=0.3.12" width="1920" height="1230" loading="lazy" alt="Pantalla de Convertir, con las pestañas Cortar fotos, Corte manual y Convertir arriba. Debajo de cada imagen dice si ya es JPG o si se convierte.">
         </picture>
       </figure>
         <p>El JPG nuevo queda en la misma carpeta. Si la foto era HEIC, <strong>la HEIC se borra</strong> y queda solo el JPG; los demás formatos se conservan. Con «Elegir dónde guardar…», van a otra carpeta y no se borra nada.</p>
@@ -240,7 +235,7 @@
             <li><h3>Elige qué quieres hacer</h3><p>Al abrir Croppy, pulsa «Cortar Fotos», «Corte manual» o «Convertir Fotos». Después puedes cambiar con las pestañas de arriba.</p></li>
             <li><h3>Arrastra tus fotos</h3><p>Suelta fotos o una carpeta sobre la ventana.</p></li>
             <li><h3>Elige el tamaño y acomoda el marco</h3><p>En «Cortar Fotos», el tamaño de arriba se aplica a todas. Arrastra el marco para moverlo, o tira de una esquina para cambiar cuánto entra.</p></li>
-            <li><h3>Guarda</h3><p>Con el botón de cada foto, o varias juntas con el botón de arriba a la derecha. Si estás convirtiendo, ese botón dice «Convertir».</p></li>
+            <li><h3>Corta y guarda</h3><p>Con el botón de cada foto, o varias juntas con el botón de arriba a la derecha. Según la pestaña, dice «Cortar», «Guardar» o «Convertir».</p></li>
           </ol>
         </div>
         <div>
@@ -256,7 +251,7 @@
       <div class="ancho">
         <div class="aviso">
           <h3>Antes de guardar, ten en cuenta</h3>
-          <p>En «Cortar Fotos» y en «Corte manual», Guardar <strong>reemplaza tu foto</strong> por la nueva, y la original va a la Papelera. Los pendrives y las carpetas de red no suelen tener Papelera: ahí la original no se puede recuperar.</p>
+          <p>«Cortar» y, en Corte manual, «Guardar» <strong>reemplazan tu foto</strong> por la nueva, y la original va a la Papelera. Los pendrives y las carpetas de red no suelen tener Papelera: ahí la original no se puede recuperar.</p>
           <p>«Convertir» hace lo mismo con las fotos HEIC: queda solo el JPG.</p>
           <p>Para no tocar las originales, elige otra carpeta antes de empezar: «Guardar en otra carpeta…» o, en Convertir, «Elegir dónde guardar…».</p>
         </div>
@@ -293,7 +288,7 @@
           <div class="preguntas">
         <details>
           <summary>¿Qué tipos de foto abre?</summary>
-          <p>JPG, PNG, WebP, BMP, TIFF, GIF, SVG y HEIC, el formato que usan muchos iPhone. Puedes cortarlas directamente: el resultado se guarda en JPG. No abre los archivos RAW de las cámaras.</p>
+          <p>JPG, PNG, WebP, AVIF, BMP, TIFF, GIF, SVG y HEIC, el formato que usan muchos iPhone. Puedes cortarlas directamente: el resultado se guarda en JPG. No abre los archivos RAW de las cámaras.</p>
         </details>
         <details>
           <summary>¿Qué diferencia hay entre Cortar Fotos y Corte manual?</summary>
