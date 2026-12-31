@@ -441,7 +441,9 @@ html:has(.visor[open]) { overflow: hidden; }
 .al-descargar { width: min(520px, 100vw - 32px); padding: 28px; border: 0; border-radius: 16px; background: #fff; color: var(--tinta); box-shadow: 0 24px 60px -12px rgb(33 29 39 / .6); }
 .al-descargar::backdrop { background: rgb(33 29 39 / .6); }
 .al-descargar h2 { font-size: 1.625rem; }
-.al-descargar .pasos { margin-top: 20px; }
+.al-descargar h3 { margin-top: 22px; }
+.al-descargar p { margin-top: 6px; }
+.al-descargar .pasos { margin-top: 16px; }
 .al-descargar .pasos li { padding: 0 0 0 54px; min-height: 40px; font-size: 1.125rem; }
 .al-descargar .pasos li + li { margin-top: 14px; }
 .al-descargar-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
