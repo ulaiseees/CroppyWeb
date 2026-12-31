@@ -38,6 +38,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .saltar { position: absolute; left: -999px; z-index: 1; padding: 10px 16px; background: #fff; }
 .saltar:focus { left: 12px; top: 12px; }
 .detalle { color: var(--gris); font-size: .9375rem; }
+.solo-celular { display: none; }
+.movil .solo-celular { display: block; font-weight: 600; }
 
 /* Portada */
 .portada { background: var(--amarillo); }
@@ -139,8 +141,8 @@ dd { margin: 6px 0 0; max-width: 52ch; }
 .ojo { padding: 12px 16px; border-radius: 10px; background: #fff; border: 2px solid var(--naranja); font-size: 1rem; line-height: 1.5; }
 .pasos .ojo { margin-top: 12px; }
 
-.contacto { background: var(--amarillo); }
-.contacto .detalle { color: #4a3d12; }
+.descarga { background: var(--amarillo); }
+.descarga .detalle { color: #4a3d12; }
 .columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: start; }
 .columnas .boton { margin-top: 24px; }
 .columnas h3 { margin-top: 32px; }
@@ -177,6 +179,13 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 
 .acciones { display: flex; gap: 12px; margin-top: 28px; }
 .acciones .boton { margin-top: 0; display: grid; place-items: center; height: 60px; padding-block: 0; }
+.correo {
+  display: grid; place-items: center; width: 60px; height: 60px; flex: none;
+  border-radius: 12px; background: var(--tinta); color: #fff;
+  transition: background-color .15s;
+}
+.correo:hover { background: #3d3746; }
+.correo:active { transform: translateY(1px); }
 @media (max-width: 800px) {
   .acciones .boton { flex: 1; }
 }
@@ -330,7 +339,7 @@ footer p { margin: 0 auto; padding-block: 28px; max-width: none; color: var(--gr
 }
 @media (max-width: 560px) {
   /* Una sola fila: a la demo y al botón de arriba se llega sin menú. */
-  #ir-a-probar, nav a[href="#contacto"] { display: none; }
+  #ir-a-probar, nav a[href="#descargar"] { display: none; }
   nav { grid-template-columns: repeat(3, 1fr); }
   nav a { padding: 10px 0; font-size: .875rem; }
   .barra { padding-block: 12px; }
@@ -428,6 +437,16 @@ html:has(.visor[open]) { overflow: hidden; }
   .visor .despues { grid-column: 2; margin: 12px 16px 16px 6px; }
 }
 
+/* Al descargar: qué hacer si Windows avisa */
+.al-descargar { width: min(520px, 100vw - 32px); padding: 28px; border: 0; border-radius: 16px; background: #fff; color: var(--tinta); box-shadow: 0 24px 60px -12px rgb(33 29 39 / .6); }
+.al-descargar::backdrop { background: rgb(33 29 39 / .6); }
+.al-descargar h2 { font-size: 1.625rem; }
+.al-descargar .pasos { margin-top: 20px; }
+.al-descargar .pasos li { padding: 0 0 0 54px; min-height: 40px; font-size: 1.125rem; }
+.al-descargar .pasos li + li { margin-top: 14px; }
+.al-descargar-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+.al-descargar button { padding: 12px 24px; border: 0; border-radius: 12px; background: var(--tinta); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.al-descargar button:hover { background: #3d3746; }
 
 /* Croppy vuelve al final, con una foto ya puesta */
 .con-croppy { display: grid; grid-template-columns: 1fr 190px; align-items: center; gap: 24px; }
